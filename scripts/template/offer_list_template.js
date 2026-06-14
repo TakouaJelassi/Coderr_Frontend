@@ -1,9 +1,3 @@
-/**
- * Generates the greeting box template.
- * @function getGreetingBoxTemplate
- * @param {string} name - The name of the user.
- * @returns {string} The HTML string for the greeting box.
- */
 function getGreetingBoxTemplate(name) {
   if (!name) {
     return `

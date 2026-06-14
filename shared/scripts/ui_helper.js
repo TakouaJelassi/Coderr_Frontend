@@ -17,6 +17,15 @@ function stopProp(event) {
     event.stopPropagation()
 }
 
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 function closeDialog(id) {
     let dialogref = document.getElementById(id);
     dialogref.classList.add('d_none');
@@ -148,7 +157,7 @@ function getToastHTML(msg, error) {
         msglist = error ? "<li>Es ist ein Fehler aufgetreten</li>" : "<li>Das hat geklappt!</li>"
     }
     for (let i = 0; i < msg.length; i++) {
-        msglist += `<li>${msg[i]}</li>`
+        msglist += `<li>${escapeHtml(msg[i])}</li>`
     }
 
     return `<div class="toast_msg_left d_flex_cc_gm">
@@ -180,7 +189,6 @@ function extractErrorMessages(errorObject) {
 
     return errorMessages;
 }
-
 
 function toggleReviewAddBtn() {
     if (currentUser.type == "business") {

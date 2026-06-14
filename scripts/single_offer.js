@@ -1,28 +1,9 @@
-/**
- * Stores the current single offer user.
- * @type {Object|null}
- */
 let currentSingleOfferUser = null;
 
-/**
- * Stores the current opened detail of the offer.
- * @type {Object}
- */
 let currentOpenedDetail;
 
-/**
- * Stores the current offer count.
- * @type {number}
- */
 let currentOfferCount = 0;
 
-/**
- * Initializes the single offer page by setting the current user, toggling the review add button,
- * loading and rendering the single offer, and setting the header.
- * @async
- * @function singleOfferInit
- * @returns {Promise<void>}
- */
 async function singleOfferInit() {
   await setCurrentUser();
   toggleReviewAddBtn();
@@ -30,13 +11,6 @@ async function singleOfferInit() {
   setHeader();
 }
 
-/**
- * Loads and renders the single offer based on the profile ID from the URL parameters.
- * If the profile ID is not found, redirects to the index page.
- * @async
- * @function loadRenderSingleOffer
- * @returns {Promise<void>}
- */
 async function loadRenderSingleOffer() {
   const urlParams = new URLSearchParams(window.location.search);
   const profileId = urlParams.get("id");
@@ -60,12 +34,6 @@ async function loadRenderSingleOffer() {
   }
 }
 
-/**
- * Renders the single offer detail based on the specified type.
- * If the detail type is not found, shows a toast message indicating the error.
- * @function renderSingleOfferDetail
- * @param {string} type - The type of the offer detail to render.
- */
 function renderSingleOfferDetail(type) {
   if (currentOpenedDetail?.offer_type != type) {
     let foundDetail = currentSingleOffer.details.find(
@@ -86,11 +54,6 @@ function renderSingleOfferDetail(type) {
   }
 }
 
-/**
- * Activates the clicked button and deactivates all other buttons in the offer detail header.
- * @function activatedButton
- * @param {HTMLElement} element - The button element to activate.
- */
 function activatedButton(element) {
   const header = document.getElementById("offer_detail_header");
   const buttons = header.querySelectorAll("button");
@@ -101,13 +64,6 @@ function activatedButton(element) {
   element.classList.add("active");
 }
 
-/**
- * Loads the single offer user data based on the profile ID.
- * @async
- * @function loadSingleOfferUser
- * @param {string} profileId - The profile ID of the user.
- * @returns {Promise<void>}
- */
 async function loadSingleOfferUser(profileId) {
   let resp = await getData(PROFILE_URL + profileId + "/");
   if (resp.ok) {
@@ -118,12 +74,6 @@ async function loadSingleOfferUser(profileId) {
   }
 }
 
-/**
- * Loads and renders the reviews for the single offer user.
- * @async
- * @function loadRenderSingleOfferReviews
- * @returns {Promise<void>}
- */
 async function loadRenderSingleOfferReviews() {
   await setUsers();
   await setReviewsForBusinessUser(currentSingleOfferUser.user);
@@ -131,13 +81,6 @@ async function loadRenderSingleOfferReviews() {
     getReviewWLinkTemplateList(currentReviews);
 }
 
-/**
- * Changes the review filter for the single offer and reloads the reviews.
- * @async
- * @function changeReviewFilterSingleOffer
- * @param {HTMLElement} element - The element containing the new review filter value.
- * @returns {Promise<void>}
- */
 async function changeReviewFilterSingleOffer(element) {
   currentReviewOrdering = element.value;
   await setReviewsForBusinessUser(currentSingleOfferUser.user);
@@ -145,12 +88,6 @@ async function changeReviewFilterSingleOffer(element) {
     getReviewWLinkTemplateList(currentReviews);
 }
 
-/**
- * Submits a new review for the single offer.
- * @async
- * @function onSubmitReviewSingleOffer
- * @returns {Promise<void>}
- */
 async function onSubmitReviewSingleOffer() {
   let textInputRef = document.getElementById("review_description_input");
   if (textInputRef.value != "") {
@@ -171,12 +108,6 @@ async function onSubmitReviewSingleOffer() {
   }
 }
 
-/**
- * Creates a new order for the single offer.
- * @async
- * @function singleOfferOrderCreate
- * @returns {Promise<void>}
- */
 async function singleOfferOrderCreate() {
   let orderResp = await createOrder(currentOpenedDetail.id);
   if (orderResp.ok) {

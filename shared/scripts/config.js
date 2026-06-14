@@ -9,9 +9,8 @@ const GUEST_LOGINS = {
     }
 }
 
-const API_BASE_URL = 'https://coderr-backend-9bjg.onrender.com/api/';
-const STATIC_BASE_URL = 'https://coderr-backend-9bjg.onrender.com/';
-
+const API_BASE_URL = 'https://coderr-backend-f18g.onrender.com/api/';
+const STATIC_BASE_URL = 'https://coderr-backend-f18g.onrender.com/';
 
 const LOGIN_URL = 'login/';
 

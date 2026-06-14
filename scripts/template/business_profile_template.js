@@ -1,8 +1,3 @@
-/**
- * Generates the business profile data template.
- * @function getBusinessProfileDataTmplate
- * @returns {string} The HTML string for the business profile data.
- */
 function getBusinessProfileDataTmplate() {
   if (!currentBusinessUser) {
     return `<div> Es ist ein Fehler aufgetreten </div>`;
@@ -13,15 +8,15 @@ function getBusinessProfileDataTmplate() {
                       currentBusinessUser.file
                     )}" alt="Profilbild">
                     <div>
-                        <h3>${currentBusinessUser.first_name} ${
-    currentBusinessUser.last_name
+                    <h3>${escapeHtml(currentBusinessUser.first_name)} ${
+    escapeHtml(currentBusinessUser.last_name)
   }</h3>
                         <p class="font_sec_color">
-                            @${currentBusinessUser.username}
+                            @${escapeHtml(currentBusinessUser.username)}
                         </p>
                     </div>
                     <p>
-                    ${currentBusinessUser.description}
+                    ${escapeHtml(currentBusinessUser.description)}
                     </p>
                 </div>
                 <div class="d_flex_cs_gl f_d_c">
@@ -29,16 +24,16 @@ function getBusinessProfileDataTmplate() {
                     <div class="d_flex_cs_gm f_d_c w_full">
                         <p class="d_flex_cc_gm">
                             <img src="./assets/icons/mail.svg" alt="" srcset="">
-                            ${currentBusinessUser.email}
+                            ${escapeHtml(currentBusinessUser.email)}
                         </p>
                         <p class="d_flex_cc_gm">
                             <img src="./assets/icons/call.svg" alt="" srcset="">
-                            ${currentBusinessUser.tel}
+                            ${escapeHtml(currentBusinessUser.tel)}
                         </p>
                         <hr>
                         <p class="d_flex_cc_gm">
                             <img src="./assets/icons/location_on.svg" alt="" srcset="">
-                            Standort: ${currentBusinessUser.location}
+                            Standort: ${escapeHtml(currentBusinessUser.location)}
                         </p>
                         <p class="d_flex_cc_gm">
                             <img src="./assets/icons/person.svg" alt="" srcset="">
@@ -49,7 +44,7 @@ function getBusinessProfileDataTmplate() {
                         <hr>
                         <p class="d_flex_cc_gm">
                             <img src="./assets/icons/schedule.svg" alt="" srcset="">
-                            Verfügbarkeit: ${currentBusinessUser.working_hours}
+                            Verfügbarkeit: ${escapeHtml(currentBusinessUser.working_hours)}
                         </p>
                     </div>
                 </div>`;

@@ -29,19 +29,18 @@ function getReviewWLinkTemplate(review, business_user, reviewer) {
                             <div class="d_flex_cs_gm f_d_r_resp_c">
                                 <img class="profile_img_small c_pointer" onclick="redirectToCustomerProfile(${reviewer.user.pk})" src="${getPersonImgPath(reviewer.user.file)}" alt="Benutzeravatar">
                                 <div>
-                                    <h3 class="link c_black w_full" onclick="redirectToCustomerProfile(${reviewer.user.pk})">${reviewer.user.first_name} ${reviewer.user.last_name}</h3>
+                                     <h3 class="link c_black w_full" onclick="redirectToCustomerProfile(${reviewer.user.pk})">${escapeHtml(reviewer.user.first_name)} ${escapeHtml(reviewer.user.last_name)}</h3>
                                     <div class="review_stars">
                                         ${getStarsTemplate(review.rating)}
                                     </div>
-                                    <p class="link" onclick="redirectToBusinessProfile(${business_user.user.pk})">über @${business_user.user.username}</p>
+                                    <p class="link" onclick="redirectToBusinessProfile(${business_user.user.pk})">über @${escapeHtml(business_user.user.username)}</p>
                                 </div>
                             </div>
-                            <p>${review.description}</p>
+                             <p>${escapeHtml(review.description)}</p>
                             <span class="font_sec_color">${formatDate(review.created_at)}</span>
                         </div>
     `
 }
-
 
 function getReviewWLinkEditableTemplateList(reviews) {
     if (!Array.isArray(reviews)) {
@@ -79,15 +78,15 @@ function getReviewEditableTemplate(review, business_user, reviewer) {
                             <img class="profile_img_small" src="${getPersonImgPath(reviewer.user.file)}" alt="Benutzeravatar">
                             <div>
                                 <div class="d_flex_cc_gm">
-                                    <h3 class="c_black w_full">${reviewer.user.first_name} ${reviewer.user.last_name}</h3>
+                                    <h3 class="c_black w_full">${escapeHtml(reviewer.user.first_name)} ${escapeHtml(reviewer.user.last_name)}</h3>
                                 </div>
                                 <div class="review_stars">
                                 ${getStarsTemplate(review.rating)}
                                 </div>
-                                <p class="link" onclick="redirectToCustomerProfile(${business_user.user.pk})">über @${business_user.user.username}</p>
+                                <p class="link" onclick="redirectToCustomerProfile(${business_user.user.pk})">über @${escapeHtml(business_user.user.username)}</p>
                             </div>
                         </div>
-                        <p>${review.description}</p>
+                        <p>${escapeHtml(review.description)}</p>
                         <span class="font_sec_color">${formatDate(review.created_at)}</span>
                     </div>
     `
@@ -117,7 +116,7 @@ function getReviewDialogformTemplate(review, edit=false) {
                     <div class="form_group">
                         <label for="description">Beschreibung:</label>
                         <textarea class="input_field" id="description" name="description" rows="4"
-                            placeholder="Ihre Bewertung hier eingeben...">${review.description}</textarea>
+                            placeholder="Ihre Bewertung hier eingeben...">${escapeHtml(review.description)}</textarea>
                     </div>
                     <div class="d_flex_cs_gm f_d_r_resp_c">
                         <button type="submit" class="std_btn btn_prime pad_s w_full">Speichern</button>

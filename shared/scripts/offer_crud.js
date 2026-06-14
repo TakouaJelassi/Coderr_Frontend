@@ -174,7 +174,6 @@ function addNewFeature(inputFieldId, offer_type) {
     }
 }
 
-
 function validateEmptyFields(form, data) {
     errorIds = [];
 

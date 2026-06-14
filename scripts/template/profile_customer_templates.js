@@ -1,8 +1,3 @@
-/**
- * Generates the customer profile page template.
- * @function getCustomerProfilePageTemplate
- * @returns {string} The HTML string for the customer profile page.
- */
 function getCustomerProfilePageTemplate() {
   return `<section id="customer" class="section_group d_flex_cc_gl f_d_c ">
 
@@ -14,8 +9,7 @@ function getCustomerProfilePageTemplate() {
                     <h2 class="font_prime_color">Meine Aufträge</h2>
                     <ul class="order_list d_flex_cc_gm f_d_c">
                         ${getCustomerOrderTemplateList()}
-                        <!-- LIST getCustomerOrderTemplate  -->
-                    </ul>
+</ul>
                 </section>
 
                 <section class="section_group w_full d_flex_cs_gl f_d_c">
@@ -34,8 +28,7 @@ function getCustomerProfilePageTemplate() {
                     </div>
 
                     <div class=" d_flex_cs_gm f_d_c w_full" id="edit_review_list">
-                        <!-- LIST getReviewEditableTemplate -->
-                        ${getReviewWLinkEditableTemplateList(currentReviews)}
+${getReviewWLinkEditableTemplateList(currentReviews)}
                     </div>
 
                     <div class="w_full d_flex_cc_gm review_footer">
@@ -46,18 +39,11 @@ function getCustomerProfilePageTemplate() {
                         </p>
                     </div>
                 </section>
-
-                <!-- Dialogs -->
-                ${getCustomerDialogTemplate()}
+${getCustomerDialogTemplate()}
                 ${getCustomerReviewDialogWrapperTemplate()}
             </section>`;
 }
 
-/**
- * Generates the customer profile template.
- * @function getCustomerProfileTemplate
- * @returns {string} The HTML string for the customer profile.
- */
 function getCustomerProfileTemplate() {
   if (!currentUser) {
     return `<div> Es ist ein Fehler aufgetreten </div>`;
@@ -76,18 +62,18 @@ function getCustomerProfileTemplate() {
                     <div class="d_flex_cs_gl f_d_c offer_card">
 
                         <div class="d_flex_cs_gm about_me_header f_d_r_resp_c">
-                            <h3>${currentUser.first_name} ${
-    currentUser.last_name
+                            <h3>${escapeHtml(currentUser.first_name)} ${
+    escapeHtml(currentUser.last_name)
   }</h3>
                             <p class="font_sec_color">
-                                @${currentUser.username}
+                                @${escapeHtml(currentUser.username)}
                             </p>
                         </div>
 
                         <div class="d_flex_cs_gm f_d_c w_full">
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/mail.svg" alt="" srcset="">
-                                ${currentUser.email}
+                                ${escapeHtml(currentUser.email)}
                             </p>
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/person.svg" alt="" srcset="">
@@ -106,11 +92,6 @@ function getCustomerProfileTemplate() {
                 </div>`;
 }
 
-/**
- * Generates the customer dialog template.
- * @function getCustomerDialogTemplate
- * @returns {string} The HTML string for the customer dialog.
- */
 function getCustomerDialogTemplate() {
   return `<section onclick="closeDialog('customer_dialog')" id="customer_dialog"
                 class="dialog d_flex_cc_gl pad_m d_none">
@@ -118,11 +99,6 @@ function getCustomerDialogTemplate() {
             </section>`;
 }
 
-/**
- * Generates the customer dialog form template.
- * @function getCustomerDialogFormTemplate
- * @returns {string} The HTML string for the customer dialog form.
- */
 function getCustomerDialogFormTemplate() {
   if (!currentUser) {
     return `<div> Es ist ein Fehler aufgetreten </div>`;
@@ -147,7 +123,7 @@ function getCustomerDialogFormTemplate() {
                                     accept="image/*">
                             </div>
                         </div>
-                        <p class="font_sec_color">@${currentUser.username}</p>
+                        <p class="font_sec_color">@${escapeHtml(currentUser.username)}</p>
                         <div class="form_group">
                             <label for="edit_first_name">Vorname:</label>
                             <input type="text" id="edit_first_name" name="first_name" value="${
@@ -178,11 +154,6 @@ function getCustomerDialogFormTemplate() {
                 </div>`;
 }
 
-/**
- * Generates the customer order template list.
- * @function getCustomerOrderTemplateList
- * @returns {string} The HTML string for the customer order template list.
- */
 function getCustomerOrderTemplateList() {
   let orderListHTML = ``;
 
@@ -193,12 +164,6 @@ function getCustomerOrderTemplateList() {
   return orderListHTML;
 }
 
-/**
- * Generates the customer order template.
- * @function getCustomerOrderTemplate
- * @param {Object} order - The order object.
- * @returns {string} The HTML string for the customer order.
- */
 function getCustomerOrderTemplate(order) {
   business_user = getUserInfo(order.business_user);
   if (
@@ -241,9 +206,9 @@ function getCustomerOrderTemplate(order) {
                                 <p class="link" onclick="redirectToCustomerProfile(${
                                   order.business_user
                                 })"><strong>Anbieter:</strong> ${
-    business_user.user.first_name
-  } ${business_user.user.last_name}</p>
-                                <p><strong>Titel:</strong> ${order.title}</p>
+    escapeHtml(business_user.user.first_name)
+  } ${escapeHtml(business_user.user.last_name)}</p>
+                                <p><strong>Titel:</strong> ${escapeHtml(order.title)}</p>
                                 <p><strong>Lieferzeit:</strong> ${
                                   order.delivery_time_in_days
                                 } Tage</p>
@@ -264,12 +229,6 @@ function getCustomerOrderTemplate(order) {
                     </li>`;
 }
 
-/**
- * Generates the order feature list template.
- * @function getOrderFeatureListTemplate
- * @param {Array} features - The list of features.
- * @returns {string} The HTML string for the order feature list.
- */
 function getOrderFeatureListTemplate(features) {
   if (!Array.isArray(features) || features.length === 0) {
     return "<li>Keine Features verfügbar</li>";
@@ -277,17 +236,11 @@ function getOrderFeatureListTemplate(features) {
   let featureList = "";
 
   features.forEach((feature) => {
-    featureList += `<li>${feature}</li>`;
+    featureList += `<li>${escapeHtml(feature)}</li>`;
   });
   return featureList;
 }
 
-/**
- * Generates the order revision template based on the number of revisions.
- * @function getOrderRevisionTemplate
- * @param {number} revisions - The number of revisions.
- * @returns {string} The HTML string for the revision information.
- */
 function getOrderRevisionTemplate(revisions) {
   if (revisions < 0) {
     return "Unbegrenzte";
@@ -296,11 +249,6 @@ function getOrderRevisionTemplate(revisions) {
   }
 }
 
-/**
- * Generates the customer review dialog wrapper template.
- * @function getCustomerReviewDialogWrapperTemplate
- * @returns {string} The HTML string for the customer review dialog wrapper.
- */
 function getCustomerReviewDialogWrapperTemplate() {
   return `<section onclick="closeDialog('rating_dialog')" id="rating_dialog" class="dialog pad_m d_flex_cc_gm d_none"></section>`;
 }

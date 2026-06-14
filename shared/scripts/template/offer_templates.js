@@ -62,7 +62,6 @@ function getPaginationNumbers(currentMax, currentPage){
     return paginationListHTML + endHTML
 }
 
-
 function getOfferTemplate(offer){
     if (!offer || typeof offer !== 'object' || !offer.id || !offer.title || !offer.description) {
         return '<p>Fehler beim Laden des Angebots</p>';
@@ -71,8 +70,8 @@ function getOfferTemplate(offer){
                 <div onclick="redirectToOffer(${offer.id})" class="offer_card d_flex_ss_gm f_d_c">
                     <img class="offer_image" src="${getOfferImgPath(offer.image)}" alt="Angebotsbild">
                     <div class="d_flex_cs_gm f_d_c">
-                        <h3>${offer.title}</h3>
-                        <p>${offer.description}</p>
+                        <h3>${escapeHtml(offer.title)}</h3>
+                        <p>${escapeHtml(offer.description)}</p>
                         <p>${getUpdateOrCreateDate(offer)}</p>
                         <div class="d_flex_cs_gm f_d_c">
                             <p class="font_sec_color">ab ${offer.min_delivery_time} Tage Lieferzeit</p>
@@ -81,7 +80,6 @@ function getOfferTemplate(offer){
                     </div>
                 </div>`
 }
-
 
 function getUpdateOrCreateDate(offer){
     const time1 = new Date(offer.created_at);
@@ -96,7 +94,6 @@ function getUpdateOrCreateDate(offer){
     }
 }
 
-
 function getBusinessOfferTemplate(offer) {
     if (!offer || typeof offer !== 'object' || !offer.id || !offer.title || !offer.description) {
         return '<p>Fehler beim Laden des Angebots</p>';
@@ -107,8 +104,8 @@ function getBusinessOfferTemplate(offer) {
                             class="d_flex_cc_gl btn_round_m btn_edit abs_pos_edit_btn_s">
                             <img src="./assets/icons/edit.svg" alt="" srcset="">
                         </button>
-                        <h3 class="own_offer_header d_flex_cc_gm">${offer.title}</h3>
-                        <p>${offer.description}</p>
+                        <h3 class="own_offer_header d_flex_cc_gm">${escapeHtml(offer.title)}</h3>
+                        <p>${escapeHtml(offer.description)}</p>
                         <div class="d_flex_cs_gm f_d_c">
                             <p class="font_sec_color">ab ${offer.min_delivery_time} Tage Lieferzeit</p>
                             <h3 class="font_prime_color">ab ${offer.min_price} €</h3>
@@ -149,24 +146,19 @@ function getOfferDialogTemplate() {
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Allgemeine Angebotsinformationen -->
-                        <div class="form_group">
+<div class="form_group">
                             <label for="offer_title">Titel</label>
-                            <input placeholder="Gib hier deinen Titel ein" value="${currentOffer.title}" onkeydown="hideFormErrors(['offer_title_error'])" class="input_field" type="text" id="offer_title" name="offer_title" required>
+                            <input placeholder="Gib hier deinen Titel ein" value="${escapeHtml(currentOffer.title)}" onkeydown="hideFormErrors(['offer_title_error'])" class="input_field" type="text" id="offer_title" name="offer_title" required>
                             <p id="offer_title_error" class="form_error d_none">Bitte ausfüllen!</p>
                         </div>
 
                         <div class="form_group">
                             <label for="offer_description">Beschreibung</label>
                             <textarea  placeholder="Gib hier die Beschreibung ein" onkeydown="hideFormErrors(['offer_description_error'])" class="input_field" id="offer_description" name="offer_description"
-                                rows="4" required>${currentOffer.description}</textarea>
+                                rows="4" required>${escapeHtml(currentOffer.description)}</textarea>
                             <p id="offer_description_error" class="form_error d_none">Bitte ausfüllen!</p>
                         </div>
-
-                        <!-- Varianten für das Angebot -->
-
-                        ${getOfferDetailDialogTemplateList()}
+${getOfferDetailDialogTemplateList()}
 
                         <div class="d_flex_cs_gl f_d_r_resp_c">
                             <button type="submit" class="std_btn btn_prime pad_s ">${submitBtnText}</button>
@@ -205,7 +197,7 @@ function getOfferDetailDialogTemplate(detail) {
                                 <div class="w_full d_flex_cc_gm f_d_c">
                                     <div class="form_group">
                                         <label for="offer_title_${detail.offer_type}">Titel</label>
-                                        <input placeholder="Gib hier die Beschreibung ein" value="${detail.title}" onkeydown="hideFormErrors(['offer_title_${detail.offer_type}_error'])" class="input_field" type="text" id="offer_title_${detail.offer_type}"
+                                         <input placeholder="Gib hier die Beschreibung ein" value="${escapeHtml(detail.title)}" onkeydown="hideFormErrors(['offer_title_${detail.offer_type}_error'])" class="input_field" type="text" id="offer_title_${detail.offer_type}"
                                             name="offer_title_${detail.offer_type}" required>
                                         <p id="offer_title_${detail.offer_type}_error" class="form_error d_none">Bitte ausfüllen!</p>
                                     </div>
@@ -252,8 +244,6 @@ function getOfferDetailDialogTemplate(detail) {
                         </section>`
 }
 
-
-
 function getOfferDetailFeatureTemplateList(detail) {
     if (!detail || typeof detail !== 'object' || !Array.isArray(detail.features)) {
         return '<p>Fehler beim Laden der Angebotsfeatures</p>';
@@ -279,7 +269,7 @@ function getOfferDetailFeatureTemplate(detail, featureIndex) {
     }
     if (!isInEdit(`feature_${detail.offer_type}_${featureIndex}_input`)) {
         return `                            <li class="feature_list_edit_element pad_s" id="feature_${detail.offer_type}_${featureIndex}">
-                                                <p>${detail.features[featureIndex]}</p>
+                                                <p>${escapeHtml(detail.features[featureIndex])}</p>
                                                 <div class="d_flex_cc_gm f_d_r">
                                                     <button onclick="openEditFeature('feature_${detail.offer_type}_${featureIndex}_input','${detail.offer_type}',${featureIndex})" type="button" class="d_flex_cc_gl btn_round_m btn_edit">
                                                         <img src="./assets/icons/edit.svg" alt="">
@@ -297,7 +287,7 @@ function getOfferDetailFeatureTemplate(detail, featureIndex) {
 function getOfferDetailFeatureEditTemplate(detail, featureIndex) {
     return `                            <li id="feature_${detail.offer_type}_${featureIndex}">
                                             <input onkeyup="updateEditFeature('feature_${detail.offer_type}_${featureIndex}_input')" class="input_field" type="text"
-                                                    id="feature_${detail.offer_type}_${featureIndex}_input" value="${getEditFeature(`feature_${detail.offer_type}_${featureIndex}_input`).value}">
+                                                    id="feature_${detail.offer_type}_${featureIndex}_input" value="${escapeHtml(getEditFeature(`feature_${detail.offer_type}_${featureIndex}_input`).value)}">
                                             <div class="d_flex_cs_gm">
                                                     <button onclick="saveEditFeature('feature_${detail.offer_type}_${featureIndex}_input', ${featureIndex}, '${detail.offer_type}')" type="button" class="d_flex_cc_gl btn_round_m btn_edit">
                                                         <img src="./assets/icons/ok_join.svg" alt="">

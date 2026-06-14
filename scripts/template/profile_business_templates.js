@@ -1,12 +1,3 @@
-/**
- * Generates the business profile page template.
- * @function getBusinessProfilePageTemplate
- * @param {Object} currentUser - The current user object.
- * @param {Array} currentOrders - The list of current orders.
- * @param {Array} currentOffers - The list of current offers.
- * @param {Array} currentReviews - The list of current reviews.
- * @returns {string} The HTML string for the business profile page.
- */
 function getBusinessProfilePageTemplate(
   currentUser,
   currentOrders,
@@ -57,9 +48,7 @@ function getBusinessProfilePageTemplate(
                         </div>
 
                         <div class=" d_flex_cs_gm f_d_c w_full" id="business_review_list">
-
-                            <!-- Reviews -->
-                            ${getReviewWLinkTemplateList(currentReviews)}
+${getReviewWLinkTemplateList(currentReviews)}
                         </div>
 
                         <div class="w_full d_flex_cc_gm review_footer">
@@ -71,19 +60,11 @@ function getBusinessProfilePageTemplate(
                         </div>
                     </section>
                 </section>
-
-            <!-- Dialogs -->
-            ${getBusinessDialogTemplate()}
+${getBusinessDialogTemplate()}
             ${getOfferDialogWrapperTemplate()}
             </section>`;
 }
 
-/**
- * Generates the business offer template list.
- * @function getBusinessOfferTemplateList
- * @param {Array} currentOffers - The list of current offers.
- * @returns {string} The HTML string for the business offer template list.
- */
 function getBusinessOfferTemplateList(currentOffers) {
   if (!Array.isArray(currentOffers)) {
     return `
@@ -107,11 +88,6 @@ function getBusinessOfferTemplateList(currentOffers) {
   return offerListHTML;
 }
 
-/**
- * Generates the business order template list.
- * @function getBusinessOrderTemplateList
- * @returns {string} The HTML string for the business order template list.
- */
 function getBusinessOrderTemplateList() {
   let orderListHTML = ``;
 
@@ -122,12 +98,6 @@ function getBusinessOrderTemplateList() {
   return orderListHTML;
 }
 
-/**
- * Generates the business order template.
- * @function getBusinessOrderTemplate
- * @param {Object} order - The order object.
- * @returns {string} The HTML string for the business order.
- */
 function getBusinessOrderTemplate(order) {
   if (!order || typeof order !== "object" || !order.id) {
     return `
@@ -174,10 +144,10 @@ function getBusinessOrderTemplate(order) {
                                     <p class="link" onclick="redirectToBusinessProfile(${
                                       order.customer_user
                                     })"><strong>Käufer:</strong> ${
-    customer_user.user.first_name
-  } ${customer_user.user.last_name}</p>
+    escapeHtml(customer_user.user.first_name)
+  } ${escapeHtml(customer_user.user.last_name)}</p>
                                     <p><strong>Titel:</strong> ${
-                                      order.title
+                                      escapeHtml(order.title)
                                     }</p>
                                     <p><strong>Lieferzeit:</strong> ${
                                       order.delivery_time_in_days
@@ -199,12 +169,6 @@ function getBusinessOrderTemplate(order) {
                         </li>`;
 }
 
-/**
- * Generates the order feature list template.
- * @function getOrderFeatureListTemplate
- * @param {Array} features - The list of features.
- * @returns {string} The HTML string for the order feature list.
- */
 function getOrderFeatureListTemplate(features) {
   if (!Array.isArray(features) || features.length === 0) {
     return `<li>Keine Features verfügbar.</li>`;
@@ -213,17 +177,11 @@ function getOrderFeatureListTemplate(features) {
   let featureList = "";
 
   features.forEach((feature) => {
-    featureList += `<li>${feature}</li>`;
+    featureList += `<li>${escapeHtml(feature)}</li>`;
   });
   return featureList;
 }
 
-/**
- * Generates the order revision template based on the number of revisions.
- * @function getOrderRevisionTemplate
- * @param {number} revisions - The number of revisions.
- * @returns {string} The HTML string for the revision information.
- */
 function getOrderRevisionTemplate(revisions) {
   if (revisions < 0) {
     return "Unbegrenzte";
@@ -232,12 +190,6 @@ function getOrderRevisionTemplate(revisions) {
   }
 }
 
-/**
- * Generates the business profile template.
- * @function getBusinessProfileTemplate
- * @param {Object} currentUser - The current user object.
- * @returns {string} The HTML string for the business profile.
- */
 function getBusinessProfileTemplate(currentUser) {
   if (!currentUser) {
     return `<div>Profilinformationen sind nicht verfügbar.</div>`;
@@ -253,15 +205,15 @@ function getBusinessProfileTemplate(currentUser) {
                           currentUser.file
                         )}" alt="Profilbild">
                         <div class="w_full">
-                            <h3>${currentUser.first_name} ${
-    currentUser.last_name
+                            <h3>${escapeHtml(currentUser.first_name)} ${
+    escapeHtml(currentUser.last_name)
   }</h3>
                             <p class="font_sec_color">@${
                               currentUser.username
                             }</p>
                         </div>
                         <p>
-                        ${currentUser.description}
+                        ${escapeHtml(currentUser.description)}
                         </p>
                     </div>
                     <div class="d_flex_cs_gl f_d_c">
@@ -269,16 +221,16 @@ function getBusinessProfileTemplate(currentUser) {
                             <hr class="about_me_top_hr">
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/mail.svg" alt="" srcset="">
-                                ${currentUser.email}
+                                ${escapeHtml(currentUser.email)}
                             </p>
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/call.svg" alt="" srcset="">
-                                ${currentUser.tel}
+                                ${escapeHtml(currentUser.tel)}
                             </p>
                             <hr>
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/location_on.svg" alt="" srcset="">
-                                Standort: ${currentUser.location}
+                                Standort: ${escapeHtml(currentUser.location)}
                             </p>
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/person.svg" alt="" srcset="">
@@ -289,17 +241,12 @@ function getBusinessProfileTemplate(currentUser) {
                             <hr>
                             <p class="d_flex_cc_gm">
                                 <img src="./assets/icons/schedule.svg" alt="" srcset="">
-                                Verfügbarkeit: ${currentUser.working_hours}
+                                Verfügbarkeit: ${escapeHtml(currentUser.working_hours)}
                             </p>
                         </div>
                     </div>`;
 }
 
-/**
- * Generates the business dialog template.
- * @function getBusinessDialogTemplate
- * @returns {string} The HTML string for the business dialog.
- */
 function getBusinessDialogTemplate() {
   return `
         <section id="business_dialog"
@@ -308,11 +255,6 @@ function getBusinessDialogTemplate() {
             </section>`;
 }
 
-/**
- * Generates the business dialog form template.
- * @function getBusinessDialogFormTemplate
- * @returns {string} The HTML string for the business dialog form.
- */
 function getBusinessDialogFormTemplate() {
   if (!currentUser) {
     return `<div>Es ist ein Fehler aufgetreten</div>`;
@@ -337,7 +279,7 @@ function getBusinessDialogFormTemplate() {
                             </div>
                         </div>
                         <p id="img_error" class="form_error d_none">*falsches Dateiformat (png, jpg und jpeg)</p>
-                        <p class="font_sec_color">@${currentUser.username}</p>
+                        <p class="font_sec_color">@${escapeHtml(currentUser.username)}</p>
                         <div class="form_group">
                             <label for="business_edit_first_name">Vorname:</label>
                             <input type="text" id="business_edit_first_name" name="first_name" value="${
@@ -369,7 +311,7 @@ function getBusinessDialogFormTemplate() {
                         <div class="form_group">
                             <label for="business_edit_location">Standort:</label>
                             <input class="input_field" type="text" id="business_edit_location" name="location"
-                                value="${currentUser.location}">
+                                value="${escapeHtml(currentUser.location)}">
                         </div>
                         <div class="form_group">
                             <label for="description">Beschreibung:</label>
@@ -381,7 +323,7 @@ function getBusinessDialogFormTemplate() {
                         <div class="form_group">
                             <label for="working_hours">Verfügbarkeit:</label>
                             <input class="input_field" type="text" id="working_hours" name="working_hours"
-                                value="${currentUser.working_hours}">
+                                value="${escapeHtml(currentUser.working_hours)}">
                         </div>
                         <div class="form_actions d_flex_cc_gm f_d_r_resp_c">
                             <button type="submit" class="std_btn btn_prime pad_s">Speichern</button>

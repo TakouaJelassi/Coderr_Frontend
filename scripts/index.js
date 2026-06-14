@@ -1,9 +1,3 @@
-/**
- * Initializes the index page by fetching and rendering the base information.
- * @async
- * @function indexInit
- * @returns {Promise<void>}
- */
 async function indexInit() {
   let response = await getBaseInfo();
   if (response.ok) {
@@ -11,12 +5,6 @@ async function indexInit() {
   }
 }
 
-/**
- * Fetches the base information from the server.
- * @async
- * @function getBaseInfo
- * @returns {Promise<Object>} The response object containing the base information.
- */
 async function getBaseInfo() {
   let response = await getData(BASE_INFO_URL);
   if (response.ok) {
@@ -27,11 +15,6 @@ async function getBaseInfo() {
   return response;
 }
 
-/**
- * Renders the base information on the index page.
- * @function renderBaseInfo
- * @param {Object} baseInfo - The base information to render.
- */
 function renderBaseInfo(baseInfo) {
   for (let key in baseInfo) {
     if (baseInfo.hasOwnProperty(key)) {
@@ -43,10 +26,6 @@ function renderBaseInfo(baseInfo) {
   }
 }
 
-/**
- * Redirects to the offer list page with the search query.
- * @function redirectToOfferListWSearch
- */
 function redirectToOfferListWSearch() {
   let inputRef = document.getElementById("index_search_field");
   redirectToOfferList(inputRef.value);

@@ -1,8 +1,3 @@
-/**
- * Generates the single offer header template.
- * @function getsingleOfferHeaderTemplate
- * @returns {string} The HTML string for the single offer header.
- */
 function getsingleOfferHeaderTemplate() {
   if (!currentSingleOfferUser) {
     return `<div>Es ist ein Fehler aufgetreten</div>`;
@@ -17,11 +12,11 @@ function getsingleOfferHeaderTemplate() {
                             <div class="d_flex_cs_gm f_d_r_resp_c">
                                 <h3 class="link c_black" onclick="redirectToCustomerProfile(${
                                   currentSingleOfferUser.user
-                                })">${currentSingleOfferUser.first_name} ${
-    currentSingleOfferUser.last_name
+                                })">${escapeHtml(currentSingleOfferUser.first_name)} ${
+    escapeHtml(currentSingleOfferUser.last_name)
   }</h3>
                                 <p class="font_sec_color">
-                                    @${currentSingleOfferUser.username}
+                                    @${escapeHtml(currentSingleOfferUser.username)}
                                 </p>
                             </div>
                             <div class="offer_detail_review">
@@ -33,15 +28,10 @@ function getsingleOfferHeaderTemplate() {
                         </div>
                     </div>
                     
-                    <h3>${currentSingleOffer.title}</h3>
-                    <p>${currentSingleOffer.description}</p>`;
+                    <h3>${escapeHtml(currentSingleOffer.title)}</h3>
+                    <p>${escapeHtml(currentSingleOffer.description)}</p>`;
 }
 
-/**
- * Generates the single offer detail template.
- * @function getSingleOfferDetailTemplate
- * @returns {string} The HTML string for the single offer detail.
- */
 function getSingleOfferDetailTemplate() {
   if (!currentOpenedDetail) {
     return `<div>Es ist ein Fehler aufgetreten</div>`;
@@ -54,7 +44,7 @@ function getSingleOfferDetailTemplate() {
 
   return `${img}
             <h3 class="font_prime_color">${currentOpenedDetail.price} €</h3>
-            <h3>${currentOpenedDetail.title}</h3>
+            <h3>${escapeHtml(currentOpenedDetail.title)}</h3>
             <p class="d_flex_cc_gm">
                 <img src="./assets/icons/schedule.svg" alt="Lieferzeit Icon" class="icon">
                 ${currentOpenedDetail.delivery_time_in_days} Tag(e) Lieferzeit
@@ -69,11 +59,6 @@ function getSingleOfferDetailTemplate() {
             ${getOrderBtnTemplate()}`;
 }
 
-/**
- * Generates the order button template based on the user type.
- * @function getOrderBtnTemplate
- * @returns {string} The HTML string for the order button.
- */
 function getOrderBtnTemplate() {
   if (currentUser.type == "business") {
     return `<div >
@@ -85,11 +70,6 @@ function getOrderBtnTemplate() {
   }
 }
 
-/**
- * Generates the feature list template.
- * @function getFeatureListTemplate
- * @returns {string} The HTML string for the feature list.
- */
 function getFeatureListTemplate() {
   if (!Array.isArray(currentOpenedDetail.features)) {
     return `<li>Es ist ein Problem aufgetreten</li>`;
@@ -100,16 +80,11 @@ function getFeatureListTemplate() {
   let featureList = "";
 
   currentOpenedDetail.features.forEach((feature) => {
-    featureList += `<li>${feature}</li>`;
+    featureList += `<li>${escapeHtml(feature)}</li>`;
   });
   return featureList;
 }
 
-/**
- * Generates the revision template based on the number of revisions.
- * @function getRevisionTemplate
- * @returns {string} The HTML string for the revision information.
- */
 function getRevisionTemplate() {
   if (currentOpenedDetail.revisions == -1) {
     return "Unbegrenzte Revisionen";
@@ -120,11 +95,6 @@ function getRevisionTemplate() {
   }
 }
 
-/**
- * Generates the order dialog content template.
- * @function getShowOrderDialogContentTemplate
- * @returns {string} The HTML string for the order dialog content.
- */
 function getShowOrderDialogContentTemplate() {
   if (!currentOpenedDetail) {
     return `<div>Es ist ein Fehler aufgetreten</div>`;
@@ -132,7 +102,7 @@ function getShowOrderDialogContentTemplate() {
   return `
     <h2 class="font_prime_color">Bestellung bestätigen</h2>
 
-                    <h3>${currentOpenedDetail.title}</h3>
+                    <h3>${escapeHtml(currentOpenedDetail.title)}</h3>
 
                     <div class="d_flex_cs_gm f_d_c">
                         <p class="d_flex_cc_gm">
@@ -168,11 +138,6 @@ function getShowOrderDialogContentTemplate() {
                     </div>`;
 }
 
-/**
- * Generates the send order dialog content template.
- * @function getSendOrderDialogContentTemplate
- * @returns {string} The HTML string for the send order dialog content.
- */
 function getSendOrderDialogContentTemplate() {
   return `<div class="d_flex_cc_gxl f_d_c w_full">
                 <img src="./assets/icons/check_circle.svg" alt="" srcset="">

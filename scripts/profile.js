@@ -1,32 +1,12 @@
-/**
- * Indicates if the offer page is loaded.
- * @type {boolean}
- */
 let offerPageLoaded = true;
 
-/**
- * Stores the current orders.
- * @type {Array}
- */
 let currentOrders = [];
 
-/**
- * Stores the current business offer list filter.
- * @type {Object}
- * @property {string|null} creator_id - The ID of the creator.
- * @property {number} page - The current page number.
- */
 let currentBusinessOfferListFilter = {
   creator_id: null,
   page: 1,
 };
 
-/**
- * Initializes the profile page by setting the current user, rendering the page, and setting the header.
- * @async
- * @function init
- * @returns {Promise<void>}
- */
 async function init() {
   let response = await setCurrentUser();
 
@@ -38,12 +18,6 @@ async function init() {
   }
 }
 
-/**
- * Renders the profile page based on the user type.
- * @async
- * @function renderPage
- * @returns {Promise<void>}
- */
 async function renderPage() {
   await getFullProfileData();
 
@@ -64,13 +38,6 @@ async function renderPage() {
   }
 }
 
-/**
- * Navigates to the specified offer page and updates the offer list filter.
- * @async
- * @function goToOfferPage
- * @param {number} pageNum - The page number to navigate to.
- * @returns {Promise<void>}
- */
 async function goToOfferPage(pageNum) {
   if (pageNum && offerPageLoaded) {
     offerPageLoaded = false;
@@ -80,12 +47,6 @@ async function goToOfferPage(pageNum) {
   offerPageLoaded = true;
 }
 
-/**
- * Updates the offer list filter and renders the updated offer list.
- * @async
- * @function updateOfferListFilter
- * @returns {Promise<void>}
- */
 async function updateOfferListFilter() {
   await setOffers(currentBusinessOfferListFilter);
   document.getElementById(
@@ -97,12 +58,6 @@ async function updateOfferListFilter() {
     )}`;
 }
 
-/**
- * Retrieves the full profile data for the current user.
- * @async
- * @function getFullProfileData
- * @returns {Promise<void>}
- */
 async function getFullProfileData() {
   if (currentUser.type == "business") {
     await setReviewsForBusinessUser(currentUser.user);
@@ -118,13 +73,6 @@ async function getFullProfileData() {
   await setUsers();
 }
 
-/**
- * Changes the review filter for the profile and reloads the reviews.
- * @async
- * @function changeReviewFilterProfile
- * @param {HTMLElement} element - The element containing the new review filter value.
- * @returns {Promise<void>}
- */
 async function changeReviewFilterProfile(element) {
   currentReviewOrdering = element.value;
 
@@ -139,14 +87,6 @@ async function changeReviewFilterProfile(element) {
   }
 }
 
-/**
- * Changes the status of an order.
- * @async
- * @function changeOrderStatus
- * @param {string} status - The new status of the order.
- * @param {number} orderId - The ID of the order to update.
- * @returns {Promise<void>}
- */
 async function changeOrderStatus(status, orderId) {
   let singleOrderIndex = currentOrders.findIndex((item) => item.id === orderId);
   if (
@@ -162,14 +102,6 @@ async function changeOrderStatus(status, orderId) {
   }
 }
 
-/**
- * Handles the business profile edit form submission.
- * Prevents the default form submission behavior, retrieves form data, and updates the business profile.
- * @async
- * @function businessEditOnsubmit
- * @param {Event} event - The form submission event.
- * @returns {Promise<void>}
- */
 async function businessEditOnsubmit(event) {
   event.preventDefault();
   const data = getFormData(event.target);
@@ -178,13 +110,6 @@ async function businessEditOnsubmit(event) {
   updateBusinessProfile(formData);
 }
 
-/**
- * Updates the business profile with the provided form data.
- * @async
- * @function updateBusinessProfile
- * @param {FormData} formData - The form data to update the business profile with.
- * @returns {Promise<void>}
- */
 async function updateBusinessProfile(formData) {
   if (currentFile) {
     formData.append("file", currentFile);
@@ -205,24 +130,12 @@ async function updateBusinessProfile(formData) {
   }
 }
 
-/**
- * Aborts the customer profile edit and closes the dialog.
- * @function abboardCustomerEdit
- */
 function abboardCustomerEdit() {
   document.getElementById("customer_dialog").innerHTML =
     getCustomerDialogFormTemplate();
   closeDialog("customer_dialog");
 }
 
-/**
- * Handles the customer profile edit form submission.
- * Prevents the default form submission behavior, retrieves form data, and updates the customer profile.
- * @async
- * @function customerEditOnsubmit
- * @param {Event} event - The form submission event.
- * @returns {Promise<void>}
- */
 async function customerEditOnsubmit(event) {
   event.preventDefault();
   const data = getFormData(event.target);
@@ -232,13 +145,6 @@ async function customerEditOnsubmit(event) {
   updateCustomerProfile(formData);
 }
 
-/**
- * Updates the customer profile with the provided form data.
- * @async
- * @function updateCustomerProfile
- * @param {FormData} formData - The form data to update the customer profile with.
- * @returns {Promise<void>}
- */
 async function updateCustomerProfile(formData) {
   if (currentFile) {
     formData.append("file", currentFile);
@@ -257,10 +163,6 @@ async function updateCustomerProfile(formData) {
   }
 }
 
-/**
- * Aborts the business profile edit and closes the dialog.
- * @function abboardBusinessEdit
- */
 function abboardBusinessEdit() {
   closeDialog("business_dialog");
   document.getElementById("business_dialog").innerHTML =
